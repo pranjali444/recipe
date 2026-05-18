@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culinary Clarity</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <p class="header-eyebrow">Your Intelligent Kitchen Companion</p>
+  <h1>Culinary <span>Clarity</span></h1>
+  
+  <div class="header-divider"></div>
+</header>
+
+<div class="container">
+
+  <!-- INGREDIENT PANEL -->
+  <div class="ingredient-panel">
+    <div class="panel-header">
+      <div>
+        <p class="section-label">Step 1 — Select Your Ingredients</p>
+        <p class="panel-title">What's in your kitchen?</p>
+      </div>
+      <button class="clear-btn" onclick="clearAll()">Clear All</button>
+    </div>
+    <div class="tags-grid" id="tags-grid"></div>
+    <div style="margin-top:16px; display:flex; justify-content:center;">
+      <div class="selected-count hidden" id="selected-count">
+        <span>✓</span> <span id="count-text">0 ingredients selected</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTERS PANEL -->
+  <div class="filters-panel">
+    <p class="section-label" style="margin:0; flex-shrink:0;">Filters</p>
+
+    <div class="filter-group">
+      <span class="filter-label">Diet</span>
+      <div class="filter-toggle" id="diet-toggle">
+        <button class="active" onclick="setDiet('all', this)">All</button>
+        <button onclick="setDiet('veg', this)">🌿 Veg</button>
+        <button onclick="setDiet('nonveg', this)">🍗 Non-Veg</button>
+      </div>
+    </div>
+
+    <label class="filter-check">
+      <input type="checkbox" id="quick-filter" onchange="applyFilters()">
+      <div class="check-box">✓</div>
+      <span class="label">⚡ Quick (≤ 20 min)</span>
+    </label>
+
+    <label class="filter-check">
+      <input type="checkbox" id="nocook-filter" onchange="applyFilters()">
+      <div class="check-box">✓</div>
+      <span class="label">🥗 No Cooking Required</span>
+    </label>
+  </div>
+
+  <!-- FIND BUTTON -->
+  <div class="find-btn-wrap">
+    <button class="find-btn" onclick="findRecipes()">
+      Find My Recipes <span class="btn-icon">→</span>
+    </button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results-section">
+    <div class="results-header">
+      <h2 class="results-title">Recipe Suggestions</h2>
+      <span class="results-count" id="results-count"></span>
+    </div>
+    <div class="recipes-grid" id="recipes-grid"></div>
+  </div>
+
+  <!-- INTRO HINT -->
+  <div class="intro-hint" id="intro-hint">
+    <div class="hint-icon">👆</div>
+    Select your available ingredients above and hit <strong>Find My Recipes</strong> to get started!
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModalDirect()">×</button>
+      <div class="modal-emoji" id="modal-emoji"></div>
+      <div class="modal-name" id="modal-name"></div>
+      <div class="modal-meta" id="modal-meta"></div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-section-title">Ingredients</p>
+      <div class="ingredients-list" id="modal-ingredients"></div>
+      <p class="modal-section-title">Step-by-Step Instructions</p>
+      <ol class="steps-list" id="modal-steps"></ol>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
